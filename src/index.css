@@ -1,3 +1,49 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ef;
+  --text: #24201c;
+  --muted: #6d645b;
+  --card: #fff;
+  --image-bg: #ede8e1;
+  --accent: #9a6535;
+  --stock-text: #1e6b3a;
+  --stock-bg: #e3f3e8;
+  --out-text: #8a5300;
+  --out-bg: #fdf0d8;
+}
+
+/* Тёмная тема: по системной настройке, если пользователь не выбрал светлую */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #17140f;
+    --text: #efe9e1;
+    --muted: #a39a90;
+    --card: #231f19;
+    --image-bg: #2d2820;
+    --accent: #e0a46a;
+    --stock-text: #7fd9a0;
+    --stock-bg: #1d3a2a;
+    --out-text: #f0bf6b;
+    --out-bg: #3d2f14;
+  }
+}
+
+/* Тёмная тема, выбранная вручную */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #17140f;
+  --text: #efe9e1;
+  --muted: #a39a90;
+  --card: #231f19;
+  --image-bg: #2d2820;
+  --accent: #e0a46a;
+  --stock-text: #7fd9a0;
+  --stock-bg: #1d3a2a;
+  --out-text: #f0bf6b;
+  --out-bg: #3d2f14;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,8 +52,8 @@
 body {
   font-family: system-ui, sans-serif;
   line-height: 1.45;
-  color: #24201c;
-  background: #f6f3ef;
+  color: var(--text);
+  background: var(--bg);
 }
 
 /* Базовые стили для телефона, ниже расширения для больших экранов */
@@ -18,6 +64,13 @@ body {
   padding: 16px;
 }
 
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .header h1 {
   font-size: 1.6rem;
 }
@@ -25,7 +78,18 @@ body {
 .header p,
 .card p,
 dt {
-  color: #6d645b;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--image-bg);
+  border-radius: 50%;
 }
 
 .catalog {
@@ -38,13 +102,13 @@ dt {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
   border-radius: 16px;
 }
 
 .card-image {
   padding: 16px 24px;
-  background: #ede8e1;
+  background: var(--image-bg);
 }
 
 .card-image svg {
@@ -72,7 +136,7 @@ dt {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #9a6535;
+  color: var(--accent);
 }
 
 h2 {
@@ -103,14 +167,14 @@ dl {
 .stock {
   padding: 4px 10px;
   font-size: 0.8rem;
-  color: #1e6b3a;
-  background: #e3f3e8;
+  color: var(--stock-text);
+  background: var(--stock-bg);
   border-radius: 999px;
 }
 
 .stock.out {
-  color: #8a5300;
-  background: #fdf0d8;
+  color: var(--out-text);
+  background: var(--out-bg);
 }
 
 @media (min-width: 600px) {

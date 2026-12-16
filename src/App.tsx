@@ -1,6 +1,7 @@
 import { tables } from './data/tables'
 import CategoryButton from './CategoryButton'
 import TableImage from './TableImage'
+import ThemeToggle from './ThemeToggle'
 
 const price = new Intl.NumberFormat('ru-RU')
 
@@ -8,8 +9,11 @@ export default function App() {
   return (
     <>
       <header className="header">
-        <h1>Магазин столов</h1>
-        <p>{tables.length} моделей для дома и работы</p>
+        <div>
+          <h1>Магазин столов</h1>
+          <p>{tables.length} моделей для дома и работы</p>
+        </div>
+        <ThemeToggle />
       </header>
 
       <main className="catalog">
