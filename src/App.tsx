@@ -1,11 +1,25 @@
-import { tables } from './data/tables'
+import { useMemo, useState } from 'react'
+import { tables, type Table } from './data/tables'
 import CategoryButton from './CategoryButton'
 import TableImage from './TableImage'
 import ThemeToggle from './ThemeToggle'
 
 const price = new Intl.NumberFormat('ru-RU')
 
+type Sort = 'default' | 'price-desc' | 'price-asc' | 'new' | 'old'
+
+const sorters: Record<Sort, (a: Table, b: Table) => number> = {
+  default: () => 0,
+  'price-desc': (a, b) => b.price - a.price,
+  'price-asc': (a, b) => a.price - b.price,
+  new: (a, b) => b.id - a.id,
+  old: (a, b) => a.id - b.id,
+}
+
 export default function App() {
+  const [sort, setSort] = useState<Sort>('default')
+  const sorted = useMemo(() => [...tables].sort(sorters[sort]), [sort])
+
   return (
     <>
       <header className="header">
@@ -16,8 +30,21 @@ export default function App() {
         <ThemeToggle />
       </header>
 
+      <div className="toolbar">
+        <label>
+          Сортировка:{' '}
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+            <option value="default">По умолчанию</option>
+            <option value="price-desc">Сначала дорогие</option>
+            <option value="price-asc">Сначала дешёвые</option>
+            <option value="new">Сначала новые</option>
+            <option value="old">Сначала старые</option>
+          </select>
+        </label>
+      </div>
+
       <main className="catalog">
-        {tables.map((table) => (
+        {sorted.map((table) => (
           <article className="card" key={table.id}>
             <div className="card-image">
               <TableImage table={table} />
